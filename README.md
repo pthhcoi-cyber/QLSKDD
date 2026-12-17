@@ -317,6 +317,20 @@ Lần đầu mất 3–5 phút, lần sau vài chục giây nhờ cache. Thiếu
 > Hướng dẫn đầy đủ — bảng biến môi trường, lệnh vận hành, xử lý sự cố, các quyết định thiết kế
 > và phần chưa làm: **[docs/deployment.md](docs/deployment.md)**
 
+### Chạy demo tự động
+
+Sau khi backend profile `demo` và frontend đã chạy, mở PowerShell tại thư mục gốc dự án và chạy:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\demo.ps1
+```
+
+Script tự đăng nhập bằng ba vai trò, tạo sự kiện mới, đăng ký người tham dự, điểm danh và thử quét trùng,
+đọc số liệu Dashboard, tải CSV vào thư mục tạm của Windows rồi mở trang sự kiện trên trình duyệt.
+Mặc định dùng tài khoản local `admin` / `organizer` / `user_10` với mật khẩu theo profile `demo`;
+nếu chạy trên môi trường khác có thể truyền URL và thông tin đăng nhập qua tham số script. Mỗi lần chạy
+sẽ tạo thêm một sự kiện mới trong cơ sở dữ liệu demo.
+
 ### Cách B — Chạy trực tiếp trên máy
 
 #### Yêu cầu tiền đề
